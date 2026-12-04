@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - የዲላ ከተማ ኢኖቬሸን ቴክኖሎጂ መምሪያ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Noto Sans Ethiopic', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl shadow-xl border border-slate-200 p-8 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-slate-200 p-1 bg-white shadow-sm">
+                    <img src="7253_2.jpg" alt="DcinT Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/047857/ffffff?text=DcinT'">
+                </div>
+                <h1 class="text-xl font-extrabold text-slate-900">የአስተዳዳሪ መግቢያ (Admin)</h1>
+                <p class="text-xs text-slate-500">የዲላ ከተማ ኢኖቬሸን ቴክኖሎጂ መምሪያ (DcinT)</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">የይለፍ ቃል (Password)</label>
+                    <input type="password" id="passwordInput" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="••••••••••••">
+                    <p id="errorText" class="hidden text-xs text-red-600 font-bold mt-1.5">የተሳሳተ የይለፍ ቃል! እባክዎ እንደገና ይሞክሩ።</p>
+                </div>
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm">
+                    ወደ አስተዳዳሪ ገጽ ግባ
+                </button>
+            </form>
+
+            <div class="text-center pt-2">
+                <a href="https://amanuelsamuel10-cyber.github.io/dilla-dcint/" class="text-xs text-emerald-700 hover:underline font-semibold">
+                    <i class="fas fa-arrow-left mr-1"></i> ወደ ዋናው ዌብሳይት ተመለስ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboardSection" class="hidden">
+        <!-- Top Bar -->
+        <header class="bg-slate-900 text-white py-4 px-6 shadow-md">
+            <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="7253_2.jpg" alt="Logo" class="w-10 h-10 rounded-lg bg-white p-0.5 object-contain" onerror="this.src='https://placehold.co/80x80/047857/ffffff?text=DcinT'">
+                    <div>
+                        <h2 class="font-extrabold text-sm sm:text-base">DcinT Admin Dashboard</h2>
+                        <p class="text-[11px] text-slate-400">ዜናዎችን እና ማስታወቂያዎችን መቆጣጠሪያ</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="https://amanuelsamuel10-cyber.github.io/dilla-dcint/" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-xs font-bold px-4 py-2 rounded-xl transition">
+                        <i class="fas fa-external-link-alt mr-1"></i> ዌብሳይቱን እይ
+                    </a>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-xs font-bold px-4 py-2 rounded-xl transition">
+                        <i class="fas fa-sign-out-alt mr-1"></i> ውጣ
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-5xl mx-auto p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Add News Form -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-5">
+                    <h3 class="font-extrabold text-lg text-slate-900 border-b pb-3">
+                        <i class="fas fa-plus-circle text-emerald-700 mr-1"></i> አዲስ ዜና ይልቀቁ
+                    </h3>
+                    <form onsubmit="addNews(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ርዕስ (Title)</label>
+                            <input type="text" id="newsTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="የዜናው ርዕስ...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ምድብ (Category)</label>
+                            <select id="newsCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="ማስታወቂያ">ማስታወቂያ</option>
+                                <option value="ስልጠና">ስልጠና</option>
+                                <option value="ዜና">ዜና</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ፎቶ ይምረጡ (ከስልክ ወይም ኮምፒውተር)</label>
+                            <input type="file" id="newsImageFile" accept="image/*" onchange="previewSelectedImage(event)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 cursor-pointer">
+                            <div id="imagePreviewBox" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 h-32 bg-slate-100">
+                                <img id="imagePreview" src="" alt="Preview" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearSelectedImage()" class="absolute top-1.5 right-1.5 bg-red-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center shadow">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ዝርዝር መረጃ</label>
+                            <textarea id="newsBody" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="ዝርዝር መረጃውን እዚህ ይጻፉ..."></textarea>
+                        </div>
+                        <p id="statusBanner" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></p>
+                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition text-sm">
+                            ዜናውን ልቀቅ
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Existing News List -->
+            <div class="lg:col-span-7 space-y-4">
+                <h3 class="font-extrabold text-lg text-slate-900">የተለቀቁ ዜናዎች ዝርዝር</h3>
+                <div id="adminNewsList" class="space-y-4"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const ADMIN_PASS = "Dilla@info123";
+        let compressedImageDataUrl = "";
+        let pendingDeleteId = null;
+
+        const defaultNews = [
+            {
+                id: 1,
+                title: "ለመንግስት ሰራተኞች የዲጂታል ክህሎት ስልጠና ተሰጠ",
+                category: "ስልጠና",
+                date: "2026",
+                image: "6470.jpg",
+                body: "የዲላ ከተማ ኢኖቬሸን ቴክኖሎጂ መምሪያ በተቋማት የሚሰጡ አገልግሎቶችን በዲጂታል ቴክኖሎጂ ለማዘመን የተግባር ስልጠና ሰጥቷል።"
+            },
+            {
+                id: 2,
+                title: "የከተማው ተቋማት የኔትወርክ መሠረተ ልማት ማሻሻያ ተጀመረ",
+                category: "ዜና",
+                date: "2026",
+                image: "7265.jpg",
+                body: "ቀልጣፋ የመረጃ ልውውጥ እንዲኖር በመንግስት መስሪያ ቤቶች የውስጥ ኔትወርክ ዝርጋታና ጥገና እየተከናወነ ይገኛል።"
+            }
+        ];
+
+        function showStatus(msg, isError = false) {
+            const banner = document.getElementById('statusBanner');
+            banner.textContent = msg;
+            banner.className = `text-xs font-bold px-3 py-2.5 rounded-xl ${isError ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}`;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 4000);
+        }
+
+        // Compress selected photo so it saves cleanly without storage errors
+        function previewSelectedImage(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 800;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    compressedImageDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('imagePreview').src = compressedImageDataUrl;
+                    document.getElementById('imagePreviewBox').classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSelectedImage() {
+            compressedImageDataUrl = "";
+            document.getElementById('newsImageFile').value = "";
+            document.getElementById('imagePreviewBox').classList.add('hidden');
+        }
+
+        function checkAuth() {
+            if (sessionStorage.getItem('dcitd_admin') === 'true') {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('dashboardSection').classList.remove('hidden');
+                renderAdminList();
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('passwordInput').value === ADMIN_PASS) {
+                sessionStorage.setItem('dcitd_admin', 'true');
+                checkAuth();
+            } else {
+                document.getElementById('errorText').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('dcitd_admin');
+            location.reload();
+        }
+
+        function getNews() {
+            try {
+                const saved = localStorage.getItem('dcitd_news_posts');
+                return saved ? JSON.parse(saved) : defaultNews;
+            } catch {
+                return defaultNews;
+            }
+        }
+
+        function addNews(e) {
+            e.preventDefault();
+            const list = getNews();
+            list.unshift({
+                id: Date.now(),
+                title: document.getElementById('newsTitle').value.trim(),
+                category: document.getElementById('newsCategory').value,
+                date: new Date().toLocaleDateString(),
+                image: compressedImageDataUrl || "7262.jpg",
+                body: document.getElementById('newsBody').value.trim()
+            });
+
+            try {
+                localStorage.setItem('dcitd_news_posts', JSON.stringify(list));
+                e.target.reset();
+                clearSelectedImage();
+                renderAdminList();
+                showStatus("ዜናው እና ፎቶው በተሳካ ሁኔታ ተለቀዋል!");
+            } catch (err) {
+                showStatus("የፎቶው መጠን በጣም ትልቅ ስለሆነ መጫን አልተቻለም። እባክዎ አነስ ያለ ፎቶ ይምረጡ።", true);
+            }
+        }
+
+        function requestDelete(id) {
+            pendingDeleteId = id;
+            renderAdminList();
+        }
+
+        function cancelDelete() {
+            pendingDeleteId = null;
+            renderAdminList();
+        }
+
+        function confirmDelete(id) {
+            const updated = getNews().filter(n => n.id !== id);
+            localStorage.setItem('dcitd_news_posts', JSON.stringify(updated));
+            pendingDeleteId = null;
+            renderAdminList();
+            showStatus("ዜናው ተሰርዟል።");
+        }
+
+        function renderAdminList() {
+            const container = document.getElementById('adminNewsList');
+            const list = getNews();
+            container.innerHTML = list.map(item => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <img src="${item.image}" alt="" class="w-16 h-16 rounded-xl object-cover bg-slate-100 border border-slate-200 flex-shrink-0" onerror="this.src='https://placehold.co/100x100/047857/ffffff?text=DcinT'">
+                        <div class="space-y-1">
+                            <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${item.category} • ${item.date}</span>
+                            <h4 class="font-extrabold text-slate-900 text-sm">${item.title}</h4>
+                            <p class="text-xs text-slate-600 line-clamp-2">${item.body}</p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 self-end sm:self-center">
+                        ${pendingDeleteId === item.id ? `
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="confirmDelete(${item.id})" class="bg-red-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">አዎ አጥፋ</button>
+                                <button onclick="cancelDelete()" class="bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold">ተው</button>
+                            </div>
+                        ` : `
+                            <button onclick="requestDelete(${item.id})" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-xl text-xs font-bold transition">
+                                <i class="fas fa-trash"></i> አጥፋ
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>
